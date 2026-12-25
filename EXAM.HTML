@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Dashboard</title>
+</head>
+<body>
+    <h1>Student Marks Dashboard</h1>
+    <p id="allMarks"></p>
+    <input type="number" id="marksinput" placeholder="Enter student Marks">
+    <button onclick="addMarks()">add marks</button>
+    <button onclick="displayMarks()">Display Marks</button>
+    <button onclick="highestMarks()">highest marks</button>
+    <button onclick="lowestMarks()">lowest marks</button>
+    <button onclick="removeLast()">Remove Last Marks</button>
+    <button onclick="showAverageMarks()">Average Marks</button>
+    <p id="Result"></p>
+    <script>
+        // let marks = [78,85,92,67];
+        // function displayMarks(){
+        //     document.getElementById("allMarks").innerText =
+        // marks.join(", ");
+        // }
+        // function addMarks(){
+        //     let input=document.getElementById("marksinput");
+        //     let value=Number(input.value);
+        //     if(input.value==" "||value<0||value>100){
+        //         alert("Please enter a valid marks between 0 and 100");
+        //         return;
+        //     }
+        //     marks.push(value);
+        //     input.value = "";
+        //     displayMarks();
+        // }
+        let marks=[34,55,66,77,78];
+        function displayMarks(){
+            document.getElementById("allMarks").innerText=marks.join(", "); 
+
+        }
+        function addMarks(){
+            let input=document.getElementById("marksinput");
+            let value=Number(input.value);
+            if(input.value === "" || value < 0 || value > 100){
+                alert("Please Enter a vaid marks bewteen 0 and 100");
+                return; 
+            }
+            marks.push(value);
+            input.value="";
+            displayMarks();
+        }
+        function highestMarks(){
+            if(marks.length==0){
+                document.getElementById("Result").innerText="No marks";
+                return;             
+            }
+            let highest=Math.max(...marks);
+            document.getElementById("Result").innerText="Highest Marks: "+highest;
+        }
+        function lowestMarks(){
+            if(marks.length==0){
+                document.getElementById("Result").innerText="No marks";
+                return;             
+            }
+            let lowest=Math.min(...marks);
+            document.getElementById("Result").innerText="Lowest Marks: "+lowest;
+        }
+        function showAverageMarks(){
+            if(marks.length==0){
+                document.getElementById("Result").innerText="No marks";
+                return;
+            }
+            let sum=0;
+            for(let i=0;i<marks.length;i++){
+                sum+=marks[i];
+            }
+            let average=sum/marks.length;
+            document.getElementById("Result").innerText="Average Marks: "+average.toFixed(2);
+        }
+    </script>
+
+
+
+
+    
+</body>
+</html>
