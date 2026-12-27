@@ -1,0 +1,361 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarvodaya School Attendance</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #eef2ff;
+}
+
+header {
+    background: linear-gradient(120deg, #17365d, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+header h1 {
+    margin: 5px;
+}
+
+header p {
+    margin: 8px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 25px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2 {
+    color: #17365d;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 65%;
+    max-width: 300px;
+}
+
+button {
+    padding: 11px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.green { background: #16a34a; }
+.red { background: #dc2626; }
+.blue { background: #2563eb; }
+.orange { background: #ea580c; }
+.purple { background: #7c3aed; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.card {
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    color: white;
+}
+
+.card h2 {
+    color: white;
+    font-size: 30px;
+}
+
+.total { background: #2563eb; }
+.present { background: #16a34a; }
+.absent { background: #dc2626; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #17365d;
+    color: white;
+}
+
+.result {
+    background: #dbeafe;
+    padding: 15px;
+    margin-top: 20px;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #555;
+}
+
+@media(max-width: 600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    input {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏫 SARVODAYA SCHOOL</h1>
+    <h3>Attendance Management System</h3>
+    <p>Rank: Kalpi Number 1 School</p>
+</header>
+
+<div class="container">
+
+    <h2>Student Attendance</h2>
+
+    <input type="text" id="studentName"
+           placeholder="Enter Student Name">
+
+    <button class="green"
+            onclick="addStudent('Present')">Present</button>
+
+    <button class="red"
+            onclick="addStudent('Absent')">Absent</button>
+
+    <div class="cards">
+
+        <div class="card total">
+            <h3>Total Students</h3>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="card present">
+            <h3>Present</h3>
+            <h2 id="present">0</h2>
+        </div>
+
+        <div class="card absent">
+            <h3>Absent</h3>
+            <h2 id="absent">0</h2>
+        </div>
+
+    </div>
+
+    <h2>Student List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Student Name</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentTable"></tbody>
+    </table>
+
+    <br>
+
+    <button class="blue" onclick="displayStudents()">
+        Display Students
+    </button>
+
+    <button class="orange" onclick="attendancePercentage()">
+        Attendance %
+    </button>
+
+    <button class="purple" onclick="removeLast()">
+        Remove Last
+    </button>
+
+    <button class="red" onclick="clearAll()">
+        Clear All
+    </button>
+
+    <div class="result" id="Result">
+        Welcome to Sarvodaya School!
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Sarvodaya School | Principal: Shail Vishnoi</p>
+</footer>
+
+<script>
+
+let students = JSON.parse(
+    localStorage.getItem("sarvodayaStudents") || "[]"
+);
+
+function saveData() {
+    localStorage.setItem(
+        "sarvodayaStudents",
+        JSON.stringify(students)
+    );
+}
+
+function addStudent(status) {
+
+    let input = document.getElementById("studentName");
+    let name = input.value.trim();
+
+    if (name === "") {
+        alert("Please enter student name");
+        return;
+    }
+
+    students.push({
+        name: name,
+        status: status
+    });
+
+    input.value = "";
+
+    saveData();
+    displayStudents();
+}
+
+function displayStudents() {
+
+    let table = document.getElementById("studentTable");
+    table.innerHTML = "";
+
+    let present = 0;
+    let absent = 0;
+
+    for (let i = 0; i < students.length; i++) {
+
+        let row = document.createElement("tr");
+
+        let td1 = document.createElement("td");
+        td1.innerText = i + 1;
+
+        let td2 = document.createElement("td");
+        td2.innerText = students[i].name;
+
+        let td3 = document.createElement("td");
+        td3.innerText = students[i].status;
+
+        if (students[i].status === "Present") {
+            td3.style.color = "green";
+            present++;
+        } else {
+            td3.style.color = "red";
+            absent++;
+        }
+
+        row.appendChild(td1);
+        row.appendChild(td2);
+        row.appendChild(td3);
+
+        table.appendChild(row);
+    }
+
+    document.getElementById("total").innerText =
+        students.length;
+
+    document.getElementById("present").innerText =
+        present;
+
+    document.getElementById("absent").innerText =
+        absent;
+
+    document.getElementById("Result").innerText =
+        "Attendance records updated successfully!";
+}
+
+function attendancePercentage() {
+
+    if (students.length === 0) {
+        alert("No students available");
+        return;
+    }
+
+    let present = 0;
+
+    for (let i = 0; i < students.length; i++) {
+        if (students[i].status === "Present") {
+            present++;
+        }
+    }
+
+    let percentage = (present / students.length) * 100;
+
+    document.getElementById("Result").innerText =
+        "Attendance Percentage: " +
+        percentage.toFixed(2) + "%";
+}
+
+function removeLast() {
+
+    if (students.length === 0) {
+        alert("No record available");
+        return;
+    }
+
+    students.pop();
+
+    saveData();
+    displayStudents();
+}
+
+function clearAll() {
+
+    if (!confirm("Are you sure you want to delete all records?")) {
+        return;
+    }
+
+    students = [];
+
+    saveData();
+    displayStudents();
+}
+
+displayStudents();
+
+</script>
+
+</body>
+</html>
+```
